@@ -29,9 +29,12 @@ export type Logger = {
   error(msg: string, fields?: Fields | Error): void;
 };
 
+/** Create a structured logger with shared request-scoped bindings. */
 export function createLogger(level: Level = "info", bindings: Fields = {}): Logger {
+  // Compare numeric levels so a configured threshold suppresses less important messages.
   const enabled = (l: Level) => RANK[l] >= RANK[level];
 
+  /** Serialize one log event while keeping Error and bigint values JSON-safe. */
   const emit = (l: "debug" | "info" | "warn" | "error", msg: string, extra?: Fields | Error) => {
     if (!enabled(l)) return;
     const fields = extra instanceof Error ? { err: extra } : extra;

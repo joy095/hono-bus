@@ -1,26 +1,17 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { admin, bearer, openAPI } from "better-auth/plugins";
+import { admin, anonymous, bearer, openAPI } from "better-auth/plugins";
 import type { Db } from "../db/client";
-import { csv, trustedOrigins, type Env } from "../env";
+import { csv, trustedOrigins, type Env } from "../config/env";
 import * as authSchema from "../db/schema/auth-schema";
 
 /**
- * Roles
- *  - public:  no account needed (read-only API + subscriber WebSocket)
- *  - user:    signed-in; may publish for buses they are assigned to (bus_drivers)
- *  - admin:   manage buses/stops/drivers, publish for any bus
- * The first admin(s) are bootstrapped through ADMIN_EMAILS; after that use the admin plugin
- * (auth.api.setRole / POST /api/auth/admin/set-role) to promote others.
- *
- * Browsers authenticate with the session cookie; native/driver apps can use
- * `Authorization: Bearer <session token>` (bearer plugin; the token is returned in the
- * `set-auth-token` response header of sign-in).
+ * Accounts are optional for public browsing and guest submissions. Signed-in users can
+ * verify community submissions and contribute consent-based trip locations. Admin roles
+ * are reserved for platform abuse moderation; they do not represent bus ownership.
  */
 export default function createAuth(env: Env, db: Db) {
   const admins = new Set(csv(env.ADMIN_EMAILS).map((e) => e.toLowerCase()));
-  console.log(admin, "admin");
-  // const admins = env.ADMIN_EMAILS;
 
   const secure = env.BETTER_AUTH_URL.startsWith("https://");
 
@@ -80,6 +71,17 @@ export default function createAuth(env: Env, db: Db) {
     plugins: [
       admin({ defaultRole: "user", adminRoles: ["admin"] }),
       bearer(),
+      anonymous({
+        generateName: () => `Guest-${crypto.randomUUID().slice(0, 8)}`,
+
+        onLinkAccount: async ({ anonymousUser, newUser }) => {
+          // Migrate guest-owned bus tracking data here.
+          // Example: GPS history, reports, preferences.
+          console.info(
+            `Linking guest ${anonymousUser.user.id} to ${newUser.user.id}`,
+          );
+        },
+      }),
       openAPI(),
     ],
   });

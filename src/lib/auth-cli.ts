@@ -1,6 +1,6 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { admin, bearer, openAPI } from "better-auth/plugins";
+import { admin, anonymous, bearer, openAPI } from "better-auth/plugins";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import * as authSchema from "../db/schema/auth-schema";
@@ -69,6 +69,17 @@ export const auth = betterAuth({
       adminRoles: ["admin"],
     }),
     bearer(),
+    anonymous({
+      generateName: () => `Guest-${crypto.randomUUID().slice(0, 8)}`,
+
+      onLinkAccount: async ({ anonymousUser, newUser }) => {
+        // Migrate guest-owned bus tracking data here.
+        // Example: GPS history, reports, preferences.
+        console.info(
+          `Linking guest ${anonymousUser.user.id} to ${newUser.user.id}`,
+        );
+      },
+    }),
     openAPI(),
   ],
 });

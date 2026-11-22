@@ -24,6 +24,7 @@ export const user = pgTable("user", {
   banned: boolean("banned").default(false),
   banReason: text("ban_reason"),
   banExpires: timestamp("ban_expires"),
+  isAnonymous: boolean("is_anonymous").default(false),
 });
 
 export const session = pgTable(

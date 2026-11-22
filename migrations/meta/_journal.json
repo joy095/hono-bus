@@ -5,29 +5,22 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1792319745523,
-      "tag": "0000_milky_mentor",
+      "when": 1794939019755,
+      "tag": "0000_overconfident_pixie",
       "breakpoints": true
     },
     {
       "idx": 1,
       "version": "7",
-      "when": 1792326972914,
-      "tag": "0001_legal_vanisher",
+      "when": 1795200148623,
+      "tag": "0001_milky_northstar",
       "breakpoints": true
     },
     {
       "idx": 2,
       "version": "7",
-      "when": 1792347597706,
-      "tag": "0002_empty_scalphunter",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "7",
-      "when": 1792505009583,
-      "tag": "0003_previous_the_enforcers",
+      "when": 1795200523804,
+      "tag": "0002_strong_scourge",
       "breakpoints": true
     }
   ]
