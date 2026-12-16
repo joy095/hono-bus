@@ -10,16 +10,17 @@
     "cf-typegen": "wrangler types --env-interface CloudflareBindings"
   },
   "dependencies": {
-    "better-auth": "^1.7.10",
+    "@better-auth/expo": "^1.7.28",
+    "better-auth": "^1.7.28",
     "drizzle-orm": "^0.45.4",
-    "hono": "^4.13.13",
+    "hono": "^4.13.22",
     "postgres": "^3.4.9"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261018.1",
-    "@types/node": "^26.6.5",
-    "dotenv": "^18.0.8",
+    "@cloudflare/workers-types": "^5.20261125.1",
+    "@types/node": "^26.6.11",
+    "dotenv": "^18.0.10",
     "drizzle-kit": "^0.31.11",
-    "wrangler": "^4.164.0"
+    "wrangler": "^4.168.0"
   }
 }

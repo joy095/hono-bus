@@ -4,6 +4,7 @@ import { admin, anonymous, bearer, openAPI } from "better-auth/plugins";
 import type { Db } from "../db/client";
 import { csv, trustedOrigins, type Env } from "../config/env";
 import * as authSchema from "../db/schema/auth-schema";
+import { expo } from "@better-auth/expo";
 
 /**
  * Accounts are optional for public browsing and guest submissions. Signed-in users can
@@ -71,6 +72,7 @@ export default function createAuth(env: Env, db: Db) {
     plugins: [
       admin({ defaultRole: "user", adminRoles: ["admin"] }),
       bearer(),
+      expo(),
       anonymous({
         generateName: () => `Guest-${crypto.randomUUID().slice(0, 8)}`,
 
